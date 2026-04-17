@@ -33,7 +33,7 @@ public class ValidationExceptionMapper implements ExceptionMapper<ConstraintViol
                 ? "Request parameters failed validation"
                 : violations.get(0).field() + ": " + violations.get(0).message();
 
-        ProblemDetails body = factory.invalidParameter(detail, violations, "/" + uriInfo.getPath());
+        ProblemDetails body = factory.invalidParameter(detail, violations, uriInfo.getPath());
         return Response.status(400)
                 .type("application/problem+json")
                 .entity(body)

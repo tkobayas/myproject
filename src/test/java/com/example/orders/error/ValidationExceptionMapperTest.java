@@ -22,7 +22,7 @@ class ValidationExceptionMapperTest {
 
     @Test
     void returns400_withViolationsArray() {
-        when(uriInfo.getPath()).thenReturn("customers/-3/orders");
+        when(uriInfo.getPath()).thenReturn("/customers/-3/orders");
 
         ConstraintViolation<?> cv = mock(ConstraintViolation.class);
         Path path = mock(Path.class);

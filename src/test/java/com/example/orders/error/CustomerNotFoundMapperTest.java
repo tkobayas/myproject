@@ -18,7 +18,7 @@ class CustomerNotFoundMapperTest {
 
     @Test
     void returns404_withProblemJson_andDetailFromAccessor() {
-        when(uriInfo.getPath()).thenReturn("customers/42/orders");
+        when(uriInfo.getPath()).thenReturn("/customers/42/orders");
 
         Response r = mapper.toResponse(new CustomerNotFoundException(42L));
 

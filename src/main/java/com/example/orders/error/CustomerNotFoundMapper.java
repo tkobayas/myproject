@@ -21,7 +21,7 @@ public class CustomerNotFoundMapper implements ExceptionMapper<CustomerNotFoundE
 
     @Override
     public Response toResponse(CustomerNotFoundException ex) {
-        ProblemDetails body = factory.customerNotFound(ex.customerId(), "/" + uriInfo.getPath());
+        ProblemDetails body = factory.customerNotFound(ex.customerId(), uriInfo.getPath());
         return Response.status(404)
                 .type("application/problem+json")
                 .entity(body)

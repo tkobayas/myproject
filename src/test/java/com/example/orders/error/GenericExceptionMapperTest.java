@@ -18,7 +18,7 @@ class GenericExceptionMapperTest {
 
     @Test
     void returns500_withGenericBody_andNoInternalDetailsLeaked() {
-        when(uriInfo.getPath()).thenReturn("customers/42/orders");
+        when(uriInfo.getPath()).thenReturn("/customers/42/orders");
 
         Response r = mapper.toResponse(new RuntimeException("DB down: secret connection string"));
 
